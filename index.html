@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5eee6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Моя жизнь">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Моя маленькая жизнь</title>
+<style>
+:root{--bg:#f7f3ee;--paper:#fffdfa;--ink:#403b36;--muted:#8b8178;--line:#e9e0d7;--accent:#a77d62;--accent2:#d9bda7;--green:#718879;--rose:#c58d88;--shadow:0 8px 26px #66503a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 14px;background:linear-gradient(135deg,#f3e8dd,#faf6f0)}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}h1{font-size:25px;margin:4px 0 2px;font-weight:650}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}.avatar{width:44px;height:44px;border-radius:50%;background:#e5d3c4;display:grid;place-items:center;font-size:23px}
+main{max-width:760px;margin:auto;padding:16px}.view{display:none}.view.active{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;margin:0 0 13px;box-shadow:var(--shadow)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:#fffaf5;border:1px solid var(--line);border-radius:14px;padding:11px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}.progress{height:8px;background:#eee7df;border-radius:99px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--green);border-radius:99px}.pill{display:inline-block;background:#f1e8df;color:#765c4b;padding:4px 9px;border-radius:99px;font-size:11px}.btn{border:0;border-radius:12px;padding:10px 13px;background:var(--accent);color:white;font-weight:600;font-size:13px;cursor:pointer}.btn.secondary{background:#efe6dd;color:#594b40}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}.btn.danger{background:#f5e5e2;color:#995e58}.btn:disabled{opacity:.4}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fffefa;color:var(--ink);font:inherit;margin:5px 0 10px}textarea{min-height:75px;resize:vertical}label{font-size:12px;color:var(--muted);display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;margin:2px 0;accent-color:var(--green)}.task.done .taskname{text-decoration:line-through;color:#9b938b}.taskname{font-weight:550}.small{font-size:12px;color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:12px 0}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 5px;min-width:0}.nav button strong{font-size:19px;font-weight:400}.nav button.active{color:var(--accent);font-weight:700}.sectionhead{margin:6px 0 12px}.skill{margin:10px 0}.skill .row{font-size:13px}.room{background:linear-gradient(135deg,#f4e9de,#fffaf4);border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0}.roomart{height:70px;border-radius:11px;background:linear-gradient(180deg,#e7ddd2 0 60%,#c9b9a8 60%);display:flex;align-items:end;justify-content:center;font-size:34px;padding-bottom:6px;margin-bottom:9px}.bookcover{width:46px;height:62px;border-radius:4px;background:#d9bda7;display:grid;place-items:center;font-size:22px;flex:none}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}@media(min-width:650px){main{padding:22px}.stats{gap:12px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="topline"><div><div class="eyebrow">твой личный игровой планировщик</div><h1>Моя маленькая жизнь</h1><div class="sub" id="todayLabel"></div></div><div class="avatar">🌿</div></div></header>
+<main>
+<section id="home" class="view active">
+ <div class="card"><div class="row"><div><div class="eyebrow">твой персонаж</div><h2 id="heroName">Аля · Уровень 1</h2><div class="small" id="xpLine">0 XP</div></div><span class="pill" id="seasonPill">Сезон 1 · 12 недель</span></div><div class="progress"><i id="heroBar" style="width:0%"></i></div><div class="stats"><div class="stat"><b id="xpStat">0</b><span>опыт</span></div><div class="stat"><b id="coinStat">0</b><span>монеты</span></div><div class="stat"><b id="taskStat">0/0</b><span>дел сегодня</span></div></div></div>
+ <div class="card"><div class="row"><h2>Главный квест</h2><span class="pill">сегодня</span></div><div id="mainQuest" class="empty">Выбери главное дело дня во вкладке «Квесты».</div></div>
+ <div class="card"><div class="row"><h2>План на сегодня</h2><button class="btn secondary" onclick="showView('quests')">+ Добавить</button></div><div id="todayTasks"></div></div>
+ <div class="card"><h2>Три направления сезона</h2><div id="goalPreview"></div></div>
+</section>
+<section id="quests" class="view">
+ <div class="sectionhead"><div class="eyebrow">действия приносят опыт</div><h2>Квесты и календарь</h2></div>
+ <div class="card"><h3>Добавить дело</h3><form id="taskForm"><label>Название дела</label><input id="taskTitle" required placeholder="Например, разобрать кухонный ящик"><div class="formgrid"><div><label>Дата</label><input id="taskDate" type="date" required></div><div><label>Время (необязательно)</label><input id="taskTime" type="time"></div><div><label>Навык</label><select id="taskSkill"></select></div><div><label>Сложность и XP</label><select id="taskXP"><option value="5">Маленькое · 5 XP</option><option value="15">Небольшое · 15 XP</option><option value="25" selected>Обычное · 25 XP</option><option value="40">Обычное · 40 XP</option><option value="55">Сложное · 55 XP</option><option value="70">Сложное · 70 XP</option><option value="100">Большой квест · 100 XP</option></select></div></div><label><input id="taskMain" type="checkbox" style="width:auto"> Сделать главным квестом дня</label><div class="actions"><button class="btn" type="submit">Сохранить дело</button></div></form></div>
+ <div class="card"><div class="row"><h3>Дела на выбранную дату</h3><input id="filterDate" type="date" style="width:auto;margin:0"></div><div id="taskList"></div></div>
+ <div class="card"><h3>12-недельный сезон</h3><div class="small">1 января — 25 марта 2027</div><div id="weekList"></div></div>
+</section>
+<section id="health" class="view">
+ <div class="sectionhead"><div class="eyebrow">бережно к себе</div><h2>Здоровье</h2></div>
+ <div class="card"><h3>Запись дня</h3><form id="healthForm"><label>Дата</label><input id="healthDate" type="date"><div class="formgrid"><div><label>Сон, часов</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="8"></div><div><label>Вода, стаканов</label><input id="water" type="number" min="0" placeholder="6"></div><div><label>Шаги</label><input id="steps" type="number" min="0" placeholder="5000"></div><div><label>Настроение</label><select id="mood"><option>Хорошее</option><option>Спокойное</option><option>Усталость</option><option>Тревожное</option><option>Грустное</option></select></div></div><label>Активность</label><select id="activity"><option>Отдых</option><option>Йога</option><option>Пилатес</option><option>Танцы</option><option>Ходьба</option><option>Кардио</option><option>Растяжка</option><option>Своё</option></select><label>Заметка</label><textarea id="healthNote" placeholder="Самочувствие, питание, энергия…"></textarea><button class="btn">Сохранить запись</button></form></div>
+ <div class="card"><h3>Менструальный цикл · ручной учёт</h3><form id="cycleForm"><div class="formgrid"><div><label>Начало</label><input id="cycleStart" type="date" required></div><div><label>Окончание</label><input id="cycleEnd" type="date"></div></div><label>Симптомы и самочувствие</label><textarea id="cycleNote" placeholder="Заполняй по желанию"></textarea><button class="btn">Сохранить цикл</button></form><div id="cycleHistory"></div></div>
+ <div class="card"><h3>История здоровья</h3><div id="healthHistory"></div></div>
+</section>
+<section id="homecare" class="view">
+ <div class="sectionhead"><div class="eyebrow">пространство, в котором хорошо</div><h2>Мой дом</h2></div>
+ <div class="card"><h3>Комнаты и улучшения</h3><div class="notice">У каждой комнаты четыре уровня обновления. Покупки сохраняются, а новые улучшения открываются по порядку.</div><div id="rooms"></div></div>
+ <div class="card"><h3>Домашние дела</h3><div class="notice">Ежедневный порядок · еженедельная уборка · ежемесячная генеральная · быт · дела по необходимости.</div><div id="homeTasks"></div></div>
+</section>
+<section id="finance" class="view">
+ <div class="sectionhead"><div class="eyebrow">реальные деньги отдельно от игры</div><h2>Финансы</h2></div>
+ <div class="card"><h3>Цели</h3><div class="small">Кредитка: 50 000 ₽ → 0 ₽</div><div class="progress"><i id="debtBar"></i></div><div class="small" id="debtText"></div><div class="small" style="margin-top:12px">Копилка: 0 ₽ → 50 000 ₽</div><div class="progress"><i id="savingBar"></i></div><div class="small" id="savingText"></div></div>
+ <div class="card"><h3>Добавить операцию</h3><form id="moneyForm"><label>Тип</label><select id="moneyType"><option value="expense">Расход</option><option value="income">Доход</option><option value="debt">Погашение кредитки</option><option value="saving">Пополнение копилки</option></select><div class="formgrid"><div><label>Сумма, ₽</label><input id="moneyAmount" type="number" min="1" step="1" required></div><div><label>Дата</label><input id="moneyDate" type="date" required></div></div><label>Категория / описание</label><input id="moneyCategory" placeholder="Продукты, кофе, зарплата…" required><button class="btn">Сохранить</button></form></div>
+ <div class="card"><h3>Операции</h3><div id="moneyHistory"></div></div>
+</section>
+<section id="books" class="view">
+ <div class="sectionhead"><div class="eyebrow">истории, которые остаются с тобой</div><h2>Книжная полка</h2></div>
+ <div class="card"><h3>Добавить книгу или аудиокнигу</h3><form id="bookForm"><label>Название</label><input id="bookTitle" required><label>Автор</label><input id="bookAuthor"><div class="formgrid"><div><label>Формат</label><select id="bookFormat"><option>Бумажная</option><option>Электронная</option><option>Аудиокнига</option></select></div><div><label>Статус</label><select id="bookStatus"><option>Слушаю</option><option>Читаю</option><option>Завершена</option><option>Отложена</option></select></div></div><label>Дата начала</label><input id="bookStart" type="date"><button class="btn">Добавить на полку</button></form></div>
+ <div class="card"><h3>Мои книги</h3><div id="bookShelf"></div></div>
+</section>
+<section id="more" class="view">
+ <div class="sectionhead"><div class="eyebrow">маленькие шаги складываются в большое</div><h2>Профиль и достижения</h2></div>
+ <div class="card"><h3>Навыки</h3><div id="skills"></div></div>
+ <div class="card"><h3>Достижения</h3><div id="achievements"></div></div>
+ <div class="card"><h3>Тёплые моменты</h3><label>Записать момент с близкими</label><input id="warmText" placeholder="Прогулка, кино, звонок…"><div class="actions"><button class="btn" onclick="addWarm()">Сохранить момент · +10 XP</button></div><div id="warmList"></div></div>
+ <div class="card"><h3>Личные награды</h3><div id="rewards"></div></div>
+ <div class="card"><h3>Данные и резервная копия</h3><div class="actions"><button class="btn secondary" onclick="exportData()">Скачать копию JSON</button><label class="btn ghost" style="display:inline-block">Восстановить JSON<input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"></label></div><p class="notice">Данные хранятся в памяти браузера на этом устройстве. Регулярно сохраняй резервную копию. Очистка данных Safari может удалить локальный прогресс.</p><div class="actions"><button class="btn ghost" onclick="editName()">Изменить имя персонажа</button><button class="btn danger" onclick="resetData()">Сбросить все данные</button></div></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-view="home"><strong>⌂</strong>Главная</button>
+<button data-view="quests"><strong>✧</strong>Квесты</button>
+<button data-view="health"><strong>♡</strong>Здоровье</button>
+<button data-view="homecare"><strong>⌂</strong>Дом</button>
+<button data-view="finance"><strong>₽</strong>Финансы</button>
+<button data-view="books"><strong>▤</strong>Книги</button>
+<button data-view="more"><strong>⋯</strong>Ещё</button>
+</nav>
+<script>
+const KEY='little-life-save-v1';
+const skills=['Хозяйственность','Здоровье','Финансовая грамотность','Интеллект','Творчество','Забота о себе'];
+const roomNames=['Гостиная','Спальня','Кухня','Кабинет','Ванная','Сад'];
+const roomIcons=['🛋️','🛏️','🍽️','📚','🛁','🌿'];
+const upgradeCosts=[15,35,60,100];
+const achievements=[
+ ['Первый шаг','Выполнить первый квест',5, s=>s.tasks.some(t=>t.done)],
+ ['Хранительница уюта','Выполнить 30 домашних дел',30,s=>s.tasks.filter(t=>t.done&&t.skill==='Хозяйственность').length>=30],
+ ['Книжная фея','Завершить 5 книг',50,s=>s.books.filter(b=>b.status==='Завершена').length>=5],
+ ['Сила привычки','Сохранить 12 тренировок',40,s=>s.health.filter(h=>!['Отдых',''].includes(h.activity)).length>=12],
+ ['Время для близких','Записать 10 тёплых моментов',25,s=>s.warm.length>=10],
+ ['Новый дом','Улучшить первую комнату',20,s=>s.rooms.some(r=>r.level>0)]
+];
+function fresh(){return {name:'Аля',start:'2027-01-01',tasks:[],xp:0,spent:0,skillXP:{},rooms:roomNames.map(()=>({level:0})),health:[],cycles:[],money:[],books:[],warm:[],unlocked:[],weekNotes:{},goals:[{name:'Дом',detail:'Поддерживать порядок, расхламление и уют.'},{name:'Здоровье',detail:'Сон, питание и регулярная активность.'},{name:'Финансы',detail:'Вести бюджет, погасить кредитку и копить.'}],debtPaid:0,saved:0};}
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){state=fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Не удалось сохранить данные. Проверь свободное место в браузере и экспортируй резервную копию.');}}
+function dateNow(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fmt(d){if(!d)return '';let [y,m,day]=d.split('-');return `${day}.${m}.${y}`}
+function localKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function totalXP(){return state.tasks.filter(t=>t.done).reduce((a,t)=>a+t.xp,0)+state.warm.reduce((a,w)=>a+w.xp,0)+state.unlocked.reduce((a,id)=>a+(achievements.find(a=>a[0]===id)?.[2]||0),0)}
+function levelInfo(x){const steps=[500,600,800,1100,1500,2000,2600,3300,4100,5000];let level=1,threshold=steps[0],prev=0,i=0;while(x>=threshold&&level<100){prev=threshold;level++;i++;threshold+=steps[i]??(steps[steps.length-1]+(i-steps.length+1)*1000);}return {level,threshold,prev,progress:Math.max(0,(x-prev)/(threshold-prev)*100)}}
+function coins(){return Math.floor(totalXP()/5)-state.spent}
+function recalcSkills(){let out={};skills.forEach(k=>out[k]=state.tasks.filter(t=>t.done&&t.skill===k).reduce((a,t)=>a+t.xp,0));out['Забота о себе']+=state.warm.reduce((a,w)=>a+w.xp,0);state.skillXP=out}
+function grantAchievements(){achievements.forEach(a=>{if(!state.unlocked.includes(a[0])&&a[3](state))state.unlocked.push(a[0])})}
+function taskToggle(id){let t=state.tasks.find(t=>t.id===id);if(!t)return;t.done=!t.done;recalcSkills();grantAchievements();save()}
+function removeTask(id){if(confirm('Удалить это дело? Начисленный за него опыт тоже будет пересчитан.')){state.tasks=state.tasks.filter(t=>t.id!==id);recalcSkills();save()}}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function initInputs(){['taskDate','filterDate','healthDate','moneyDate'].forEach(id=>document.getElementById(id).value=dateNow());let sel=document.getElementById('taskSkill');sel.innerHTML=skills.map(s=>`<option>${s}</option>`).join('');}
+document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();let t={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:taskTitle.value.trim(),date:taskDate.value,time:taskTime.value,skill:taskSkill.value,xp:+taskXP.value,main:taskMain.checked,done:false};state.tasks.push(t);taskForm.reset();taskDate.value=dateNow();save()};
+document.getElementById('filterDate').onchange=render;
+document.getElementById('healthForm').onsubmit=e=>{e.preventDefault();state.health.push({date:healthDate.value,sleep:sleep.value,water:water.value,steps:steps.value,mood:mood.value,activity:activity.value,note:healthNote.value});healthForm.reset();healthDate.value=dateNow();save()};
+document.getElementById('cycleForm').onsubmit=e=>{e.preventDefault();if(cycleEnd.value&&cycleEnd.value<cycleStart.value){alert('Дата окончания не может быть раньше даты начала.');return}state.cycles.push({start:cycleStart.value,end:cycleEnd.value,note:cycleNote.value});cycleForm.reset();save()};
+document.getElementById('moneyForm').onsubmit=e=>{e.preventDefault();let item={type:moneyType.value,amount:+moneyAmount.value,date:moneyDate.value,category:moneyCategory.value.trim()};state.money.push(item);if(item.type==='debt')state.debtPaid+=item.amount;if(item.type==='saving')state.saved+=item.amount;moneyForm.reset();moneyDate.value=dateNow();save()};
+document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();state.books.push({title:bookTitle.value.trim(),author:bookAuthor.value,format:bookFormat.value,status:bookStatus.value,start:bookStart.value});bookForm.reset();grantAchievements();save()};
+function addWarm(){let v=warmText.value.trim();if(!v)return;state.warm.push({text:v,date:dateNow(),xp:10});warmText.value='';grantAchievements();recalcSkills();save()}
+function render(){
+ let xp=totalXP(),lv=levelInfo(xp),today=dateNow(),list=state.tasks.filter(t=>t.date===today);
+ todayLabel.textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ heroName.textContent=`${state.name} · Уровень ${lv.level}`;xpLine.textContent=`${xp} XP · до следующего уровня ${Math.max(0,lv.threshold-xp)} XP`;heroBar.style.width=Math.min(100,lv.progress)+'%';xpStat.textContent=xp;coinStat.textContent=coins();taskStat.textContent=`${list.filter(t=>t.done).length}/${list.length}`;
+ mainQuest.innerHTML=(list.find(t=>t.main)||list[0])?esc((list.find(t=>t.main)||list[0]).title):'Выбери главное дело дня во вкладке «Квесты».';
+ todayTasks.innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="taskToggle('${t.id}')"><div style="flex:1"><div class="taskname">${esc(t.title)}</div><div class="small">${esc(t.time||'Без времени')} · ${esc(t.skill)} · +${t.xp} XP</div></div></div>`).join(''):'<div class="empty">На сегодня пока нет дел. Добавь один небольшой квест — этого достаточно для начала.</div>';
+ goalPreview.innerHTML=state.goals.map(g=>`<div style="margin:9px 0"><b>${esc(g.name)}</b><div class="small">${esc(g.detail)}</div></div>`).join('');
+ let fd=filterDate.value||today,ts=state.tasks.filter(t=>t.date===fd).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ taskList.innerHTML=ts.length?ts.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="taskToggle('${t.id}')"><div style="flex:1"><div class="taskname">${esc(t.title)}</div><div class="small">${esc(t.time||'Без времени')} · ${esc(t.skill)} · +${t.xp} XP</div><button class="btn ghost" style="padding:5px 8px;margin-top:5px" onclick="removeTask('${t.id}')">Удалить</button></div></div>`).join(''):'<div class="empty">На эту дату дел пока нет.</div>';
+ weekList.innerHTML=Array.from({length:12},(_,i)=>{let d=new Date(2027,0,1+i*7),end=new Date(2027,0,7+i*7);let ds=localKey(d),de=localKey(end);let n=state.tasks.filter(t=>t.date>=ds&&t.date<=de).length,done=state.tasks.filter(t=>t.date>=ds&&t.date<=de&&t.done).length;return `<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="row"><b>Неделя ${i+1}</b><span class="small">${fmt(ds)} — ${fmt(de)}</span></div><div class="progress"><i style="width:${n?done/n*100:0}%"></i></div><div class="small">${done} из ${n} дел выполнено</div></div>`}).join('');
+ document.getElementById('skills').innerHTML=skillsListHTML();document.getElementById('achievements').innerHTML=achievements.map(a=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${state.unlocked.includes(a[0])?'🏅':'🔒'} ${esc(a[0])}</b><div class="small">${esc(a[1])}</div></div><span class="pill">+${a[2]} XP</span></div>`).join('');
+ rooms.innerHTML=roomNames.map((name,i)=>{let r=state.rooms[i],cost=upgradeCosts[r.level]||null;return `<div class="room"><div class="roomart">${roomIcons[i]} ${['🪴','🕯️','🖼️','✨'][Math.max(0,r.level-1)]||''}</div><div class="row"><b>${name}</b><span class="pill">Уровень ${r.level}/4</span></div><div class="small">${r.level===4?'Комната полностью обновлена':`Следующее улучшение · ${cost} монет`}</div><button class="btn secondary" style="margin-top:8px" ${r.level===4||coins()<cost?'disabled':''} onclick="upgradeRoom(${i})">${r.level===4?'Готово':'Улучшить комнату'}</button></div>`}).join('');
+ homeTasks.innerHTML=['Ежедневный порядок','Еженедельная уборка','Ежемесячная генеральная уборка','Домашний быт','По необходимости'].map((x,i)=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${['🧺','🧹','✨','🍲','🪟'][i]} ${x}</span><span class="small">${['Каждый день','Раз в неделю','Раз в месяц','По плану','Когда нужно'][i]}</span></div>`).join('');
+ let debt=50000-state.debtPaid;savings=state.saved;debtBar.style.width=Math.max(0,Math.min(100,state.debtPaid/50000*100))+'%';debtText.textContent=`Погашено ${state.debtPaid.toLocaleString('ru-RU')} ₽ · осталось ${Math.max(0,debt).toLocaleString('ru-RU')} ₽`;savingBar.style.width=Math.min(100,savings/50000*100)+'%';savingText.textContent=`Накоплено ${savings.toLocaleString('ru-RU')} ₽ из 50 000 ₽`;
+ moneyHistory.innerHTML=state.money.length?state.money.slice().reverse().map(m=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(m.category)}</b><div class="small">${fmt(m.date)} · ${{income:'Доход',expense:'Расход',debt:'Кредитка',saving:'Копилка'}[m.type]}</div></div><b>${m.type==='income'?'+':'−'}${m.amount.toLocaleString('ru-RU')} ₽</b></div>`).join(''):'<div class="empty">Операций пока нет.</div>';
+ bookShelf.innerHTML=state.books.length?state.books.map((b,i)=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:flex-start"><div class="bookcover">📖</div><div><b>${esc(b.title)}</b><div class="small">${esc(b.author)} · ${esc(b.format)}</div><div class="small">${esc(b.status)}</div></div></div><select onchange="setBookStatus(${i},this.value)" style="width:auto;margin:0"><option ${b.status==='Читаю'?'selected':''}>Читаю</option><option ${b.status==='Слушаю'?'selected':''}>Слушаю</option><option ${b.status==='Завершена'?'selected':''}>Завершена</option><option ${b.status==='Отложена'?'selected':''}>Отложена</option></select></div>`).join(''):'<div class="empty">Добавь первую книгу на полку.</div>';
+ healthHistory.innerHTML=state.health.slice().reverse().slice(0,10).map(h=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${fmt(h.date)}</b><div class="small">Сон: ${esc(h.sleep||'—')} ч · Вода: ${esc(h.water||'—')} · Шаги: ${esc(h.steps||'—')} · ${esc(h.activity)} · ${esc(h.mood)}</div>${h.note?`<div class="small">${esc(h.note)}</div>`:''}</div>`).join('')||'<div class="empty">Записей пока нет.</div>';
+ cycleHistory.innerHTML=state.cycles.slice().reverse().map(c=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${fmt(c.start)} — ${fmt(c.end)||'окончание не указано'}</b><div class="small">${esc(c.note)}</div></div>`).join('')||'<div class="empty">История цикла пока пуста.</div>';
+ warmList.innerHTML=state.warm.slice().reverse().map(w=>`<div class="small" style="padding:5px 0">${fmt(w.date)} · ${esc(w.text)} · +${w.xp} XP</div>`).join('');
+ rewards.innerHTML=['Кофе или десерт','Новая книга','Цветы','Небольшая приятная покупка','Вечер кино или свидание','День ухода за собой','Материалы для творчества'].map((x,i)=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${x}</span><span class="pill">${[20,80,60,100,80,120,100][i]} монет</span></div>`).join('');
+}
+function skillsListHTML(){return skills.map(k=>{let n=state.skillXP[k]||0,l=Math.floor(n/200)+1,p=n%200/2;return `<div class="skill"><div class="row"><b>${k}</b><span class="small">Уровень ${l} · ${n} XP</span></div><div class="progress"><i style="width:${p}%"></i></div></div>`}).join('')}
+function upgradeRoom(i){let r=state.rooms[i],cost=upgradeCosts[r.level];if(cost==null||coins()<cost)return;if(!confirm(`Потратить ${cost} игровых монет на улучшение комнаты «${roomNames[i]}»?`))return;state.spent+=cost;r.level++;save()}
+function setBookStatus(i,v){state.books[i].status=v;grantAchievements();save()}
+function editName(){let n=prompt('Имя персонажа',state.name);if(n&&n.trim()){state.name=n.trim();save()}}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='moya-malenkaya-zhizn-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||!Array.isArray(x.tasks)||!Array.isArray(x.rooms)||!Array.isArray(x.money)||!Array.isArray(x.books)||!Array.isArray(x.health)||typeof x.xp!=='number'&&x.xp!==undefined)throw Error();if(!confirm('Заменить текущие данные содержимым резервной копии? Сначала скачай копию текущего прогресса.'))return;state={...fresh(),...x};recalcSkills();save();alert('Резервная копия восстановлена.')}catch(err){alert('Файл не похож на резервную копию этого планировщика или повреждён. Текущие данные не изменены.')}e.target.value=''};r.readAsText(f)}
+function resetData(){if(confirm('Точно удалить весь игровой прогресс на этом устройстве? Сначала скачай резервную копию.')){state=fresh();save()}}
+initInputs();recalcSkills();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

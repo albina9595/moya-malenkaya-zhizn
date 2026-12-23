@@ -1,0 +1,11 @@
+{
+  "name": "Моя маленькая жизнь",
+  "short_name": "Моя жизнь",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ee",
+  "theme_color": "#f5eee6",
+  "icons": []
+}
